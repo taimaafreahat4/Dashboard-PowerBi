@@ -8,23 +8,31 @@ The source dataset contains **73,095 accident reports** with fields for accident
 
 The dataset covers **January, June, and September 2018**. Month and season comparisons describe the sampled periods. [Dataset of Jordanian Road Traffic Accidents Reports, Mendeley Data, Version 1](https://data.mendeley.com/datasets/r6db558376/1)
 
-## 2. Data preparation and analysis
+## 2. Data preparation
 
-We checked for missing values and duplicates, retained **Unknown** as a category where applicable, corrected column names, and standardized inconsistent category labels. We converted date and time fields, derived fields for time-based analysis, and grouped drivers by age.
+1. **Check missing and unknown values.** We reviewed incomplete fields and kept meaningful categories such as `Unknown` for driver sex so those records could still be included in the overall counts.
+2. **Check for duplicates.** We reviewed repeated rows to avoid counting duplicate records in the analysis.
+3. **Fix data types.** We converted the date field to a date/time type and used the recorded time to extract the hour of each accident.
+4. **Standardize labels.** We corrected column names such as `Road Proerties` and standardized category values such as `male` and `Male` before grouping records.
+5. **Create analysis fields.** We derived day, month, and year from the date and grouped driver ages into bands such as 26–35 and 36–45. These fields supported comparisons by time and age group.
 
-We compared accident counts by city, accident type, vehicle type, and recorded driver error. We then explored how counts varied by weekday and hour, and examined injuries and fatalities alongside the accident counts.
+## 3. Exploratory data analysis
 
-### Key findings
+We started by counting records within each category to see where accidents were concentrated. We then compared time periods, driver and vehicle groups, and road conditions. Where the report includes injury and fatality measures, we examined those outcomes alongside accident counts.
 
-- **Location:** Amman had the highest recorded accident count.
-- **Accident and vehicle types:** Collisions were the most common accident type, and passenger vehicles appeared most frequently among vehicle categories.
-- **Driver behavior:** Traffic rule violations were the most frequently recorded driver error, followed by tailgating.
-- **Timing:** Thursday had the highest recorded weekday count. The hourly analysis showed a concentration from late afternoon to early evening.
-- **Road and weather conditions:** Clear weather, dry roads, and daylight accounted for the largest recorded counts in their respective categories.
+| Analysis | What we did | What we found |
+| --- | --- | --- |
+| Accident type and severity | Compared accident counts by type and looked separately at severe injuries by type. | Collisions made up the largest share of recorded accidents and severe injuries. |
+| Geographic distribution | Ranked cities by accident count and compared injuries and fatalities in the city summaries. | Amman recorded the most accidents, ahead of Irbid and Zarqa. |
+| Recorded driver mistakes | Grouped accident records by driver error and ranked the most common categories. | Traffic rule violations ranked first, followed by tailgating. |
+| Driver demographics | Compared accident involvement by sex and by age band, then cross-tabulated accident type by age group. | Male drivers accounted for most recorded cases. The 26–35 age group had the highest recorded involvement, followed by 36–45. |
+| Vehicle involvement | Compared how often different vehicle types appeared in the accident records. | Passenger vehicles appeared most frequently. |
+| Monthly and weekly trends | Compared counts across the sampled months and across weekdays. We also cross-tabulated weekday and hour to see when counts clustered. | Counts varied across the sampled months. Thursday had the highest weekday count and Monday had the lowest. The weekday-by-hour heatmap highlighted roughly 4–7 p.m. |
+| Weather, road surface, and lighting | Compared accident counts under different conditions and grouped recorded speeds to see their distribution. | Most records were in clear weather, on dry roads, and in daylight. Recorded speeds were concentrated around 40–60 km/h. |
 
-These comparisons use recorded accident counts. Traffic volume and driving exposure would be needed to estimate and compare accident risk across groups and conditions.
+The comparisons describe accident involvement in the available records. Estimating relative risk would require additional information, such as traffic volumes or distance driven by group and condition. The three sampled months also limit conclusions about full-year trends.
 
-## 3. Power BI report
+## 4. Power BI report
 
 We used the prepared data to build five report pages. KPI cards summarize accident counts, injuries, fatalities, and average speed. Charts, a heatmap, and maps let readers explore the patterns behind those metrics.
 
@@ -47,6 +55,10 @@ We used the prepared data to build five report pages. KPI cards summarize accide
 <img width="965" height="550" alt="Power BI report screenshot 3" src="https://github.com/user-attachments/assets/4706b555-b53d-4c27-83ce-2e084447e82d" />
 
 <img width="969" height="553" alt="Power BI report screenshot 4" src="https://github.com/user-attachments/assets/7fbd764f-3b16-4d4d-bdbd-1c40b32b67b5" />
+
+## Full project report
+
+[Download the Word report](docs/Jordan-Road-Accidents-Analysis.docx?raw=true) for the research questions, preparation steps, figures, detailed explanations of the five Power BI pages, and road safety recommendations.
 
 ## Project team
 
